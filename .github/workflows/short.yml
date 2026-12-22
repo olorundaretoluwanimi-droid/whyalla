@@ -1,0 +1,60 @@
+# The two Shorts from the plan (1080×1920), cut from the finished film and framed over a blurred copy of itself:
+#   1 — THE HOUSE GOT OUT.: the cold open, built 1930 → cut in four and trucked away 1977 → the hole → "This is Whyalla." (~48 s)
+#   2 — 23 YEARS.: the October 1961 notice → the date comes closer → 1975 removals → 1983 the town gone, 1984 the last resident (~54 s)
+# Segments and title lines come from shorts.json; each Short's audio (audio/short<N>.m4a) is cut locally from the mastered soundtrack (tools/short_audio.py).
+# gh workflow run short.yml -f run_id=<finish run id> -f which=1
+name: Shorts
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: 'Run id of the "Finish film" run', required: true }
+      which: { description: 'Which Short (1 or 2)', default: '1' }
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: film }
+      - uses: actions/download-artifact@v4
+        with: { name: whyalla, path: src, run-id: '${{ inputs.run_id }}', github-token: '${{ secrets.GITHUB_TOKEN }}' }
+      - name: Cut and frame
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q fonttools brotli
+          python3 -c "from fontTools.ttLib import TTFont; f=TTFont('film/fonts/sans500.woff2'); f.flavor=None; f.save('sans.ttf')"
+          N=${{ inputs.which }}
+          python3 - "$N" <<'PY'
+          import json, sys, subprocess
+          n = sys.argv[1]; S = json.load(open('film/shorts.json', encoding='utf-8'))[n]
+          AN, ADV, SANS = 'film/fonts/Anton-Regular.ttf', 'film/title/fonts/texgyreadventor-bold.otf', 'sans.ttf'
+          esc = lambda s: s.replace('\\', '\\\\').replace(':', '\\:').replace("'", "’").replace(',', '\\,')
+          L = S['lines']; y0, fs, lh = (110, 132, 140) if len(L) == 3 else (230, 150, 160)
+          top = ''.join(f",drawtext=fontfile={AN}:text='{esc(t)}':fontsize={fs}:fontcolor=0x{c}:x=(w-tw)/2:y={y0 + i * lh}" for i, (t, c) in enumerate(L))
+          sub = f",drawtext=fontfile={ADV}:text='{esc(S['sub'].upper())}':fontsize=34:fontcolor=0xA89E8A:x=(w-tw)/2:y={y0 + len(L) * lh + 12}"
+          foot = f",drawtext=fontfile={ADV}:text='FULL EPISODE · WORKS TOWN':fontsize=46:fontcolor=0xE3B653:x=(w-tw)/2:y=1560"
+          parts = []
+          for k, (a, b, kind) in enumerate(S['segs']):
+              pre = ''
+              if kind == 'hook':   # cover the film's caption for this stretch and set the new line in the film's caption style
+                  pre = f"drawbox=x=0:y=968:w=1920:h=92:color=0x141311:t=fill,drawtext=fontfile={SANS}:text='{esc(S['hook'])}':fontsize=47:fontcolor=0xEEE7D8:x=(w-tw)/2:y=1022-ascent:shadowcolor=black:shadowx=0:shadowy=0:borderw=0,"
+              f = (f"[0:v]{pre}split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:3,eq=brightness=-0.3[bg];"
+                   f"[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2{top}{sub}{foot}[v]")
+              subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', str(a), '-to', str(b), '-i', 'src/whyalla.mp4', '-filter_complex', f, '-map', '[v]',
+                              '-an', '-c:v', 'libx264', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', '30', f'seg_{k}.mp4'], check=True)
+              parts.append(f"file 'seg_{k}.mp4'")
+          open('list.txt', 'w').write('\n'.join(parts) + '\n')
+          PY
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy pic.mp4
+          ffmpeg -v error -y -i pic.mp4 -i film/audio/short$N.m4a -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart whyalla_short$N.mp4
+          ffprobe -v error -show_entries format=duration -show_entries stream=codec_name,width,height -of compact whyalla_short$N.mp4 | tee -a "$GITHUB_STEP_SUMMARY"
+          for t in 1 6 20; do ffmpeg -v error -y -ss $t -i whyalla_short$N.mp4 -frames:v 1 -vf scale=540:-2 -q:v 4 still_$t.jpg; done
+      - uses: actions/upload-artifact@v4
+        with: { name: 'whyalla-short${{ inputs.which }}', path: 'whyalla_short${{ inputs.which }}.mp4' }
+      - uses: actions/upload-artifact@v4
+        with: { name: 'short${{ inputs.which }}-stills', path: 'still_*.jpg', retention-days: 3 }

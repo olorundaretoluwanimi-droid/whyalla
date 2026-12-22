@@ -1,0 +1,59 @@
+{
+ "1": {
+  "segs": [
+   [
+    0.0,
+    47.9,
+    null
+   ]
+  ],
+  "title": "THE HOUSE GOT OUT.",
+  "sub": "Yallourn, Victoria · 1930–1977",
+  "lines": [
+   [
+    "THE HOUSE",
+    "EEE7D8"
+   ],
+   [
+    "GOT OUT.",
+    "E3B653"
+   ]
+  ]
+ },
+ "2": {
+  "segs": [
+   [
+    286.4,
+    303.6,
+    null
+   ],
+   [
+    310.8,
+    323.8,
+    null
+   ],
+   [
+    371.5,
+    379.0,
+    null
+   ],
+   [
+    500.8,
+    516.8,
+    null
+   ]
+  ],
+  "title": "23 YEARS.",
+  "sub": "Yallourn, Victoria · 1961–1984",
+  "lines": [
+   [
+    "23",
+    "E3B653"
+   ],
+   [
+    "YEARS.",
+    "EEE7D8"
+   ]
+  ]
+ }
+}
