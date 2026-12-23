@@ -1,59 +1,14 @@
 {
  "1": {
-  "segs": [
-   [
-    0.0,
-    47.9,
-    null
-   ]
-  ],
-  "title": "THE HOUSE GOT OUT.",
-  "sub": "Yallourn, Victoria · 1930–1977",
-  "lines": [
-   [
-    "THE HOUSE",
-    "EEE7D8"
-   ],
-   [
-    "GOT OUT.",
-    "E3B653"
-   ]
-  ]
+  "segs": [[263.55, 268.62, null], [221.23, 232.69, null], [411.29, 427.7, null], [427.86, 439.6, null]],
+  "title": "2 KM FROM THE SEA.",
+  "sub": "Whyalla, South Australia · 1941–1987",
+  "lines": [["2 KM FROM", "EEE7D8"], ["THE SEA.", "E3B653"]]
  },
  "2": {
-  "segs": [
-   [
-    286.4,
-    303.6,
-    null
-   ],
-   [
-    310.8,
-    323.8,
-    null
-   ],
-   [
-    371.5,
-    379.0,
-    null
-   ],
-   [
-    500.8,
-    516.8,
-    null
-   ]
-  ],
-  "title": "23 YEARS.",
-  "sub": "Yallourn, Victoria · 1961–1984",
-  "lines": [
-   [
-    "23",
-    "E3B653"
-   ],
-   [
-    "YEARS.",
-    "EEE7D8"
-   ]
-  ]
+  "segs": [[0.0, 50.0, null]],
+  "title": "IT WON'T RESTART.",
+  "sub": "Whyalla, South Australia · 1965–2026",
+  "lines": [["IT WON'T", "EEE7D8"], ["RESTART.", "E3B653"]]
  }
 }

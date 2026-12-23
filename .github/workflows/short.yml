@@ -1,6 +1,6 @@
 # The two Shorts from the plan (1080×1920), cut from the finished film and framed over a blurred copy of itself:
-#   1 — THE HOUSE GOT OUT.: the cold open, built 1930 → cut in four and trucked away 1977 → the hole → "This is Whyalla." (~48 s)
-#   2 — 23 YEARS.: the October 1961 notice → the date comes closer → 1975 removals → 1983 the town gone, 1984 the last resident (~54 s)
+#   1 — 2 KM FROM THE SEA.: "two kilometres from the sea" → the 1941 launch → Rip bought back 1984 → carried inland 1987 (~44 s)
+#   2 — IT WON'T RESTART.: the cold open, 14 September 2026 → the 1958 deal on the table again (50 s)
 # Segments and title lines come from shorts.json; each Short's audio (audio/short<N>.m4a) is cut locally from the mastered soundtrack (tools/short_audio.py).
 # gh workflow run short.yml -f run_id=<finish run id> -f which=1
 name: Shorts
