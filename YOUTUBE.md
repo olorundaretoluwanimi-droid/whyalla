@@ -46,3 +46,14 @@ Subscribe · Yallourn (Ep. 4) · Best for viewer.
 
 ## Playlists
 Company Towns of Australia: Every Episode · Mining Towns of Australia (until there is a second steel town).
+
+## Shorts (1080×1920, cut from the finished film)
+**Short 1 — artifact "whyalla-short1" on run 51320734176 (44.7 s), with the episode on Sun 3 Jan.** Cover: `thumbs/out/thumb_C.jpg`.
+- Title: This Warship Is Parked 2 km From the Sea #shorts
+- Description: HMAS Whyalla was the first of more than sixty ships built at Whyalla, South Australia. Launched in 1941, bought back for $5,000 in 1984, and carried two kilometres inland in 1987. Full episode on Works Town.
+- Pinned comment: The ship is the first of more than sixty built in Whyalla. The full story is linked above. Has anyone in your family built ships there?
+
+**Short 2 — artifact "whyalla-short2" on run 51320743641 (50.0 s), Wed 6 Jan, 9:00 AM Lagos.**
+- Title: This Australian Town's Furnace Won't Restart #shorts
+- Description: On 14 September 2026, Whyalla's blast furnace was declared finished after more than sixty years. It exists because of one deal, signed in 1958, and that deal is on the table again. Full episode on Works Town.
+- Pinned comment: The full story of the deal behind the furnace is linked above. Did someone in your family work the furnace?
