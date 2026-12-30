@@ -33,13 +33,14 @@ TUNE = [(0, 'E5', 2), (2, 'G5', 1), (3, 'D5', 2), (5, 'B4', 1), (6, 'C5', 1), (7
         (12, 'G4', 1), (13, 'C5', 1), (14, 'E5', 1), (15, 'D5', 3), (18, 'C5', 1), (19, 'B4', 1), (20, 'A4', 1), (21, 'A4', 3)]   # over C G Am F ×2
 TUNE_MIN = [(0, 'E5', 2), (2, 'A4', 1), (3, 'C5', 2), (5, 'A4', 1), (6, 'G4', 1), (7, 'C5', 1), (8, 'E5', 1), (9, 'D5', 3),
             (12, 'E5', 1), (13, 'D5', 1), (14, 'C5', 1), (15, 'A4', 2), (17, 'C5', 1), (18, 'E5', 1), (19, 'D5', 1), (20, 'C5', 1), (21, 'B4', 3)]   # over Am F C G ×2
-title = next(s for s in SC if s['type'] == 'title'); endcard = next(s for s in SC if s['type'] == 'end')
+title = next((s for s in SC if s['type'] == 'title'), None);   # None: no title card (30 Dec 2026), the hook flows into chapter 1
+endcard = next(s for s in SC if s['type'] == 'end')
 tags = [s for s in SC if s['type'] == 'tag']; VW = lambda i: VO[i]['t']
 G0 = VW('h01') - BEAT          # the grid starts a beat before the first line and never moves
 def bar_at(t): return int(np.floor((t - G0) / BAR + 1e-6))
 def bt(i): return G0 + i * BAR
 close_t = VO['z01']['t'] - 1.0
-spans = [('hook', G0, title['t0'] - .4)] + [(s['chap'], tags[i]['t0'], tags[i + 1]['t0'] if i + 1 < len(tags) else close_t) for i, s in enumerate(tags)] + [('close', close_t, endcard['t0'] + 18)]
+spans = [('hook', G0, (title['t0'] - .4) if title else tags[0]['t0'])] + [(s['chap'], tags[i]['t0'], tags[i + 1]['t0'] if i + 1 < len(tags) else close_t) for i, s in enumerate(tags)] + [('close', close_t, endcard['t0'] + 18)]
 COL = {'hook': 'cold', 'p1': 'maj', 'p2': 'maj', 'p3': 'warm', 'y78': 'solo', 'p4': 'solo', 'p5': 'cold', 'close': 'maj'}
 snap = lambda t: bar_at(t + BAR * .5)
 SP = [(n, snap(a) if n != 'hook' else 0, snap(b)) for n, a, b in spans]
@@ -65,12 +66,14 @@ def guitar(t, bb, cc, v=.34, g=.11, f=1.0, sparse=False):   # fingerpicked 3/4: 
 for k, (name, b0, b1) in enumerate(SP):
     first, last = k == 0, k == len(SP) - 1
     lo, hi = (b0 if first else b0 - XF), (b1 if last else b1 + XF)
-    if name == 'hook': hi = bar_at(title['t0'] - .4) + 1
+    if name == 'hook' and title: hi = bar_at(title['t0'] - .4) + 1
+    if name == 'hook' and not title: hi = b1 + 2 * XF   # no title: the cold-open colour carries on under the first card while chapter 1 comes in
     for i in range(lo, hi):
         t = bt(i)
         if t < G0 - .01 or t > DUR - 2: continue
         f = fader(i, b0, b1, first, last)
-        if name == 'hook' and t + BAR > title['t0']: f *= clamp01((title['t0'] - .3 - t) / BAR)   # breathes out into the ident (no hard stop)
+        if name == 'hook' and not title: f = clamp01(((b1 + 2 * XF) - i - .5) / (2 * XF))
+        if name == 'hook' and title and t + BAR > title['t0']: f *= clamp01((title['t0'] - .3 - t) / BAR)   # breathes out into the ident (no hard stop)
         if name == 'p5':   # the cold colour thins out under the sale and the last lines of the chapter
             f *= 1 - .45 * clamp01((t - VW('f07')) / (BAR * 6))
         bb, cc = CH[chord(i)]; lo_b = oc(bb, -1) if bb[-1] in '23' and bb[0] in 'CDEFG' else bb
@@ -107,9 +110,9 @@ if len(mus) < N: mus = np.pad(mus, ((0, N - len(mus)), (0, 0)))
 mus = S.room(mus, size=.6, mix=.22)
 _e = np.sqrt(uniform_filter1d((mus ** 2).mean(1), int(2.0 * SR)) + 1e-12); _on = _e > np.percentile(_e, 20) * 1.5
 _g = np.where(_on, np.clip(np.median(_e[_on]) / _e, 10 ** (-4 / 20), 10 ** (6 / 20)), 1.0); mus *= uniform_filter1d(_g, int(1.5 * SR))[:, None]
-i0, i1 = int((title['t0'] - .6) * SR), int((title['t0'] + 8.0) * SR); ff = int(.6 * SR)   # under the ident the ident is the only music: a short fade, never a cut
-mus[i0:i0 + ff] *= np.linspace(1, 0, ff)[:, None]; mus[i0 + ff:i1] = 0
-fi = int(.8 * SR); mus[i1:i1 + fi] *= np.linspace(0, 1, fi)[:, None]
+if title: i0, i1 = int((title['t0'] - .6) * SR), int((title['t0'] + 8.0) * SR); ff = int(.6 * SR)   # under the ident the ident is the only music: a short fade, never a cut
+if title: mus[i0:i0 + ff] *= np.linspace(1, 0, ff)[:, None]; mus[i0 + ff:i1] = 0
+if title: fi = int(.8 * SR); mus[i1:i1 + fi] *= np.linspace(0, 1, fi)[:, None]
 # ── sound marks (kept low) ──
 fx = np.zeros((N, 2), np.float32)
 def shutter(v=1.0):
@@ -125,9 +128,9 @@ for c in CU['cues']:
     elif c['k'] == 'shutter': add(fx, shutter(.3), c['t'], .1, -.2)
     elif c['k'] == 'paper': add(fx, paper(.45), c['t'] + .15, .16, .2)
     elif c['k'] == 'stamp': add(fx, thump(.2, 140), c['t'], .035, .2)
-I_, isr = sf.read(os.path.join(D, '../workstown-title/audio/ident.wav')); I_ = soxr.resample(I_, isr, SR) if isr != SR else I_
-I_ = I_.astype(np.float32) if I_.ndim == 2 else np.repeat(I_[:, None], 2, 1).astype(np.float32)
-add(fx, I_[:, 0], title['t0'], .42, -.1); add(fx, I_[:, 1], title['t0'], .42, .1)
+if title: I_, isr = sf.read(os.path.join(D, '../workstown-title/audio/ident.wav')); I_ = soxr.resample(I_, isr, SR) if isr != SR else I_
+if title: I_ = I_.astype(np.float32) if I_.ndim == 2 else np.repeat(I_[:, None], 2, 1).astype(np.float32)
+if title: add(fx, I_[:, 0], title['t0'], .42, -.1); add(fx, I_[:, 1], title['t0'], .42, .1)
 # ── narration ──
 voc = np.zeros((N, 2), np.float32); spans_v = []
 for k, v in VO.items():
@@ -138,7 +141,7 @@ for k, v in VO.items():
 g = np.ones(N)
 for a, b in spans_v: g[int(a * SR):int(b * SR)] = np.minimum(g[int(a * SR):int(b * SR)], .36)
 g = uniform_filter1d(g, int(.5 * SR)); mus *= g[:, None]
-h8 = VO['h08']; i0, i1 = int(h8['t'] * SR), int((h8['t'] + h8['d'] + .2) * SR); fx[i0:i1] *= .55   # the ident under "This is Works Town."
+if title: h8 = VO['h08']; i0, i1 = int(h8['t'] * SR), int((h8['t'] + h8['d'] + .2) * SR); fx[i0:i1] *= .55   # the ident under "This is Works Town."
 MG = float(os.environ.get('MG', 12.0))
 out = mus * MG + fx * .7 + voc
 if os.environ.get('STEM'): sf.write(os.path.join(D, 'out/stem_bed.wav'), (mus * MG + fx * .7).astype(np.float32), SR)

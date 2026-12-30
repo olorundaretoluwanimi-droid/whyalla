@@ -165,9 +165,7 @@ for l in L:
         c = l['card']; add(dict(type='vcard', q=c['q'], who=c['who'], role=c['role'], src=c['src'], img=VCARD_IMG.get(lid), va=VQ_LEAD, vd=d, line=lid), t)
         cues.append(dict(k='paper', t=round(t, 3))); voice.append(dict(id=lid, t=round(t + VQ_LEAD, 3), d=d, q=1)); t += VQ_LEAD + d + VQ_TAIL; continue
     vt = t
-    if lid == 'h08':   # "This is Works Town." — the title clip starts TAG_IN s before the line, so the words land as the tag catches
-        t0 = round((vt + .2) * 30) / 30; title_t = t0; vt = t0 + TAG_IN; add(dict(type='title'), t0)
-        voice.append(dict(id=lid, t=round(vt, 3), d=d)); cues.append(dict(k='title', t=t0)); t = t0 + TITLE + .3; continue
+    if lid == 'h08': continue   # no title card (user, 30 Dec 2026): the cold open runs straight into chapter 1, the score flowing on
     sh = S.get(lid)
     if sh is None: raise SystemExit(f'no shot for {lid}')
     shots = sh if isinstance(sh, list) else [(0, sh)]
@@ -218,7 +216,7 @@ json.dump(dict(dur=DURT, voice=voice, cues=sorted(cues, key=lambda c: c['t']), t
                scenes=[dict(type=s['type'], t0=s['t0'], t1=s['t1'], line=s.get('line'), chapter=s.get('chap')) for s in scenes]),
           open(os.path.join(D, 'audio/cues.json'), 'w'), indent=0)
 long = [(s.get('line'), s['type'], round(s['t1'] - s['t0'], 1)) for s in scenes if s['type'] in ('hero', 'print') and s['t1'] - s['t0'] > 7.5]
-print(f'{len(scenes)} scenes, {DURT:.1f} s = {DURT / 60:.2f} min, title at {title_t} (frame {round(title_t * 30)})')
+print(f'{len(scenes)} scenes, {DURT:.1f} s = {DURT / 60:.2f} min, no title card')
 print('stills over 7.5 s:', long)
 for s in scenes:
     if s['type'] == 'tag': print(f"{int(s['t0'] // 60)}:{int(s['t0'] % 60):02d} {s['kicker']} · {s['title']} · {s['year']}")
