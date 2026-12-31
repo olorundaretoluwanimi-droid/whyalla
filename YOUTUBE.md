@@ -14,13 +14,13 @@ We acknowledge the Barngarla people, Traditional Owners of the Country in this f
 
 **Chapters**
 0:00 The Monday the furnace went cold
-1:02 Promise 1: Ship the ore (1901)
-2:38 Promise 2: Build the ships (1941)
-4:23 Promise 3: A steelworks for the ore (1958)
-6:02 1978: The yard closes
-7:25 Promise 4: The town that saved itself (2017)
-8:44 Promise 5: Make steel again (2026)
-10:09 What Whyalla is waiting for
+1:04 Promise 1: Ship the ore (1901)
+2:34 Promise 2: Build the ships (1941)
+4:17 Promise 3: A steelworks for the ore (1958)
+5:55 1978: The yard closes
+7:18 Promise 4: The town that saved itself (2017)
+8:37 Promise 5: Make steel again (2026)
+10:03 What Whyalla is waiting for
 
 **Sources**
 SA legislation (Whyalla Steel Works Act 1958; BHP Indenture Act 1937) · KordaMentha / OneSteel Manufacturing press release, 14 Sep 2026 · InDaily (28 Apr, 14–15 Sep 2026) · Prime Minister of Australia, media release, 10 Dec 2026 · Reuters (via Kitco), 10 Dec 2026 · SteelOrbis · Peter Stanley, "Diminishing city: hope, despair and Whyalla", The Conversation, 2017 · Roy Kriegler, Working for the Company (1980) · ABC Australian Story, "The Town that Saved Itself" (2018) · State Library of South Australia · Wikipedia (Whyalla; Whyalla Steelworks; BHP Whyalla Tramway; HMAS Whyalla; Morgan–Whyalla pipeline).
@@ -38,11 +38,11 @@ Maps: Natural Earth (public domain). Music: original.
 Was your family part of the Whyalla works? Which part: the shipyard, the blast furnace, the rolling mill, the coke ovens, or the mines at Iron Knob? Next Sunday: Gwalia, WA.
 
 ## Cards (30 characters max)
-- At 6:02 (the yard closes): Ford Geelong, "Another town's last day"
-- At 8:44 (Promise 5): Yallourn, "The town dug up for coal"
+- At 5:55 (the yard closes): Ford Geelong, "Another town's last day"
+- At 8:37 (Promise 5): Yallourn, "The town dug up for coal"
 
 ## End screen
-Subscribe · Yallourn (Ep. 4) · Best for viewer.
+Subscribe · Yallourn (Ep. 4) · Best for viewer. Starts at 10:45 (end card; the film runs 11:03).
 
 ## Playlists
 Company Towns of Australia: Every Episode · Mining Towns of Australia (until there is a second steel town).

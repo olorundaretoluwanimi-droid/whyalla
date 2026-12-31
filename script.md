@@ -19,13 +19,13 @@ Works Town, Episode 5 (Whyalla). Follows the Episode 5 plan: five promises, each
 
 *[chapter card, silent]*
 **a01** Whyalla stands on Barngarla Country, on the western shore of Spencer Gulf.
-**a02** Inland, in the Middleback Range, some of the hills are made of iron ore. The best known is Iron Knob.
+**a02** Inland, in the Middleback Range, there are hills of iron ore. One of them gave a town its name: Iron Knob.
 **a03** In 1899, the Broken Hill Proprietary Company, BHP, took out a lease to mine there.
 **a04** BHP didn't want the ore for steel. Not yet. Its lead smelters at Port Pirie, across the gulf, used iron ore as a flux.
 **a05** An Act of parliament let the company lay a tramway from Iron Knob to the coast. It opened in August 1901. At the end of the line was a camp called Hummock Hill.
 **a06** By 1903, a jetty ran out into the gulf, and ships were loading the ore.
 **a07** In January 1915, the first ore left for BHP's new steelworks at Newcastle. Two months later, the furnace there was lit, on Whyalla ore.
-**a08** Hummock Hill became a company village: the jetty, the ore bins, a railway workshop, and the cottages of the men who worked them.
+**a08** At Hummock Hill, a settlement grew up around the jetty: small cottages and tents, clustered at the foot of the hill.
 **a09** Around the time of the First World War, the camp took a new name: Whyalla. The town was proclaimed under it in 1920.
 **a10** So the first promise was kept. The ore went out, year after year. But it was feeding other towns' furnaces. Whyalla wanted a fire of its own.
 
@@ -36,7 +36,7 @@ Works Town, Episode 5 (Whyalla). Follows the Episode 5 plan: five promises, each
 **b02** The town had almost no fresh water. So a pipeline was laid from the River Murray, 359 kilometres long. It began running in March 1943.
 **b02a** Men were short in wartime. The gangs who laid it included Italian internees, Italian fishermen from Port Pirie, and Aboriginal workers.
 **b03** The first blast furnace was blown in in May 1941. Whyalla was making its own iron at last.
-**b04** By then, the world was at war, and next to the furnace, BHP had laid out a shipyard.
+**b04** By then, the world was at war, and BHP had built a shipyard there too.
 **b05** On 12 May 1941, its first ship slid down the slipway: a corvette for the Royal Australian Navy, named HMAS Whyalla.
 **b06** She was launched by Lady Barclay-Harvey, the wife of the state's governor. More warships followed her into the gulf.
 **b07** After the war, the yard kept going. Ore carriers. Tankers. And in 1975, the Seaway Prince, recorded as the world's first gas turbine-electric ship.
@@ -60,7 +60,7 @@ Works Town, Episode 5 (Whyalla). Follows the Episode 5 plan: five promises, each
 ## 1978 · The yard closes
 
 *[chapter card, silent]*
-**d01** Orders for Australian-built ships were drying up. Yards overseas could build them for less.
+**d01** Shipbuilders in Japan were winning the orders, and the competition was fierce.
 **d02** In 1978, the last ship, the Iron Curtis, went down the slipway. Then the yard closed. About 1,800 workers were made redundant.
 **d03** *[quote card]* Two years later, the sociologist Roy Kriegler published a book about the shipyard. He gave its final chapter this title: “Company Town to Ghost Town”.
 **d04** Whyalla didn't empty out. And it held on to its first ship.

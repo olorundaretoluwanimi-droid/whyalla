@@ -2,7 +2,7 @@
 # (audio/master/soundtrack.m4a.part*, joined back together), and encode one TV-ready MP4 (H.264 CRF 21, AAC 320k copied).
 # gh workflow run finish.yml -f run_id=<render run id>
 # Patch stretches without re-rendering the whole film: render each changed range with render.yml (start=<a> end=<b>), then
-#   gh workflow run finish.yml -f run_id=<full render run> -f patches="<range run>@<round(a*30)> <range run>@<round(a*30)>"
+#   gh workflow run finish.yml -f run_id=<full render run> [-f patches="<range run>@<frame>"]   (patches = fixed-range re-renders only; the Works Town title clip is gone for good, handoff 31 Dec 2026)
 # → each range render replaces that many frames of the full render, starting at its frame.
 name: Finish film
 

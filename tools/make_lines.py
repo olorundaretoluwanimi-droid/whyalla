@@ -31,8 +31,8 @@ L('hook', 'h08', "This is Works Town.", "This is Works Town.")
 # ── promise 1 · Ship the ore · 1901 ──
 L('p1', 'a01', "Whyalla stands on Barngarla Country, on the western shore of Spencer Gulf.",
   "Whyalla stands on Barngarla Country,", "on the western shore of Spencer Gulf.")
-L('p1', 'a02', "Inland, in the Middleback Range, some of the hills are made of iron ore. The best known is Iron Knob.",
-  "Inland, in the Middleback Range,", "some of the hills are made of iron ore.", "The best known is Iron Knob.")
+L('p1', 'a02', "Inland, in the Middleback Range, there are hills of iron ore. One of them gave a town its name: Iron Knob.",
+  "Inland, in the Middleback Range,", "there are hills of iron ore.", "One of them gave a town its name: Iron Knob.")
 L('p1', 'a03', "In eighteen ninety-nine, the Broken Hill Proprietary Company, BHP, took out a lease to mine there.",
   "In 1899, the Broken Hill Proprietary Company, BHP,", "took out a lease to mine there.")
 L('p1', 'a04', "BHP didn't want the ore for steel. Not yet. Its lead smelters at Port Pirie, across the gulf, used iron ore as a flux.",
@@ -43,8 +43,8 @@ L('p1', 'a06', "By nineteen-oh-three, a jetty ran out into the gulf, and ships w
   "By 1903, a jetty ran out into the gulf,", "and ships were loading the ore.")
 L('p1', 'a07', "In January nineteen fifteen, the first ore left for BHP's new steelworks at Newcastle. Two months later, the furnace there was lit, on Whyalla ore.",
   "In January 1915, the first ore left", "for BHP's new steelworks at Newcastle.", "Two months later, the furnace there was lit,", "on Whyalla ore.")
-L('p1', 'a08', "Hummock Hill became a company village: the jetty, the ore bins, a railway workshop, and the cottages of the men who worked them.",
-  "Hummock Hill became a company village:", "the jetty, the ore bins, a railway workshop,", "and the cottages of the men who worked them.")
+L('p1', 'a08', "At Hummock Hill, a settlement grew up around the jetty: small cottages and tents, clustered at the foot of the hill.",
+  "At Hummock Hill, a settlement grew up around the jetty:", "small cottages and tents,", "clustered at the foot of the hill.")
 L('p1', 'a09', "Around the time of the First World War, the camp took a new name: Whyalla. The town was proclaimed under it in nineteen twenty.",
   "Around the time of the First World War,", "the camp took a new name: Whyalla.", "The town was proclaimed under it in 1920.")
 L('p1', 'a10', "So the first promise was kept. The ore went out, year after year. But it was feeding other towns' furnaces. Whyalla wanted a fire of its own.",
@@ -59,8 +59,8 @@ L('p2', 'b02a', "Men were short in wartime. The gangs who laid it included Itali
   "Men were short in wartime.", "The gangs who laid it included Italian internees,", "Italian fishermen from Port Pirie, and Aboriginal workers.")
 L('p2', 'b03', "The first blast furnace was blown in in May nineteen forty-one. Whyalla was making its own iron at last.",
   "The first blast furnace was blown in in May 1941.", "Whyalla was making its own iron at last.")
-L('p2', 'b04', "By then, the world was at war, and next to the furnace, BHP had laid out a shipyard.",
-  "By then, the world was at war,", "and next to the furnace, BHP had laid out a shipyard.")
+L('p2', 'b04', "By then, the world was at war, and BHP had built a shipyard there too.",
+  "By then, the world was at war,", "and BHP had built a shipyard there too.")
 L('p2', 'b05', "On the twelfth of May, nineteen forty-one, its first ship slid down the slipway: a corvette for the Royal Australian Navy, named HMAS Whyalla.",
   "On 12 May 1941, its first ship slid down the slipway:", "a corvette for the Royal Australian Navy,", "named HMAS Whyalla.")
 L('p2', 'b06', "She was launched by Lady Barclay-Harvey, the wife of the state's governor. More warships followed her into the gulf.",
@@ -95,8 +95,8 @@ L('p3', 'c08', "By the middle of the nineteen-seventies, well over thirty thousa
 L('p3', 'c09', "And then, one of its two big promises broke.", "And then, one of its two big promises broke.")
 
 # ── 1978 · The yard closes ──
-L('y78', 'd01', "Orders for Australian-built ships were drying up. Yards overseas could build them for less.",
-  "Orders for Australian-built ships were drying up.", "Yards overseas could build them for less.")
+L('y78', 'd01', "Shipbuilders in Japan were winning the orders, and the competition was fierce.",
+  "Shipbuilders in Japan were winning the orders,", "and the competition was fierce.")
 L('y78', 'd02', "In nineteen seventy-eight, the last ship, the Iron Curtis, went down the slipway. Then the yard closed. About eighteen hundred workers were made redundant.",
   "In 1978, the last ship, the Iron Curtis,", "went down the slipway. Then the yard closed.", "About 1,800 workers were made redundant.")
 Q('y78', 'd03', "Two years later, the sociologist Roy Kriegler published a book about the shipyard. He gave its final chapter this title: Company Town to Ghost Town.",
@@ -161,7 +161,7 @@ L('close', 'z04', "Coming up on Works Town: we head west, to the goldfields, and
 
 # spoken-text respellings for the voice (captions keep the real spelling). Order matters: longer names first.
 SAY = {'Barngarla': 'Barn-garla', 'KordaMentha': 'Korda Mentha', 'Barclay-Harvey': 'Barclay Harvey', 'Latimore': 'Lattimore',
-       'Port Pirie': 'Port Peery', 'Middleback': 'Middle-back', 'OneSteel': 'One Steel', 'HMAS': 'H.M.A.S.'}
+       'Port Pirie': 'Port Peery', 'Middleback': 'Middle-back', 'OneSteel': 'One Steel', 'HMAS': 'H.M.A.S.', 'Gwalia': 'Gwaw-lia'}
 SAY_LINE = {}
 def say(s, i=None):
     for a, b in SAY.items(): s = s.replace(a, b)

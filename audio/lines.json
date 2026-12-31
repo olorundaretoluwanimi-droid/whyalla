@@ -97,11 +97,11 @@
   "id": "a02",
   "chapter": "p1",
   "voice": "elevenlabs_nQrhhugoT2bDFBfb4NDd",
-  "text": "Inland, in the Middle-back Range, some of the hills are made of iron ore. The best known is Iron Knob.",
+  "text": "Inland, in the Middle-back Range, there are hills of iron ore. One of them gave a town its name: Iron Knob.",
   "subs": [
    "Inland, in the Middleback Range,",
-   "some of the hills are made of iron ore.",
-   "The best known is Iron Knob."
+   "there are hills of iron ore.",
+   "One of them gave a town its name: Iron Knob."
   ]
  },
  {
@@ -163,11 +163,11 @@
   "id": "a08",
   "chapter": "p1",
   "voice": "elevenlabs_nQrhhugoT2bDFBfb4NDd",
-  "text": "Hummock Hill became a company village: the jetty, the ore bins, a railway workshop, and the cottages of the men who worked them.",
+  "text": "At Hummock Hill, a settlement grew up around the jetty: small cottages and tents, clustered at the foot of the hill.",
   "subs": [
-   "Hummock Hill became a company village:",
-   "the jetty, the ore bins, a railway workshop,",
-   "and the cottages of the men who worked them."
+   "At Hummock Hill, a settlement grew up around the jetty:",
+   "small cottages and tents,",
+   "clustered at the foot of the hill."
   ]
  },
  {
@@ -241,10 +241,10 @@
   "id": "b04",
   "chapter": "p2",
   "voice": "elevenlabs_nQrhhugoT2bDFBfb4NDd",
-  "text": "By then, the world was at war, and next to the furnace, BHP had laid out a shipyard.",
+  "text": "By then, the world was at war, and BHP had built a shipyard there too.",
   "subs": [
    "By then, the world was at war,",
-   "and next to the furnace, BHP had laid out a shipyard."
+   "and BHP had built a shipyard there too."
   ]
  },
  {
@@ -424,10 +424,10 @@
   "id": "d01",
   "chapter": "y78",
   "voice": "elevenlabs_nQrhhugoT2bDFBfb4NDd",
-  "text": "Orders for Australian-built ships were drying up. Yards overseas could build them for less.",
+  "text": "Shipbuilders in Japan were winning the orders, and the competition was fierce.",
   "subs": [
-   "Orders for Australian-built ships were drying up.",
-   "Yards overseas could build them for less."
+   "Shipbuilders in Japan were winning the orders,",
+   "and the competition was fierce."
   ]
  },
  {
@@ -749,7 +749,7 @@
   "id": "z04",
   "chapter": "close",
   "voice": "elevenlabs_nQrhhugoT2bDFBfb4NDd",
-  "text": "Coming up on Works Town: we head west, to the goldfields, and Gwalia.",
+  "text": "Coming up on Works Town: we head west, to the goldfields, and Gwaw-lia.",
   "subs": [
    "Coming up on Works Town:",
    "we head west, to the goldfields, and Gwalia."

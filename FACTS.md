@@ -62,3 +62,41 @@ Every number and claim in the narration, with its source. Checked 22 December 20
 - **Length:** about 11.5 minutes (the plan said 12–13). That is the length the checked material supports.
 - **Australian War Memorial:** its website returned errors (HTTP 503) all through the research, so the 1941 launch photos came from the State Library of SA instead.
 - **Drawings:** the ledger, furnace section, slipway, 2 km move and the Act's title page are drawings, labelled ILLUSTRATIVE. Map routes are approximate and labelled.
+
+## Handoff check, 31 Dec 2026: lines that had no row
+
+| Line | Claim | Source |
+|---|---|---|
+| h07 | Five promises over about 125 years (1899 lease to 2026) | Rows a03 and f07 |
+| h08 | "This is Works Town." (channel line, no claim) | — |
+| a02 | Iron-ore hills in the Middleback Range; Iron Knob named for the iron ore around it. **Reworded 31 Dec 2026**: the old "the best known is Iron Knob" had no source | Wikipedia, *Iron Knob, South Australia* ("obtained its name from its proximity to large deposits of iron ore"); *Middleback Range* |
+| a08 | Early settlement at Hummock Hill: cottages and tents at the foot of the hill; jetty for the ore. **Reworded 31 Dec 2026**: the old "company village… ore bins, a railway workshop" had no source | Wikipedia, *Whyalla* |
+| a10 | Ore went to other towns' furnaces | Rows a04, a07 |
+| b04 | Wartime shipyard built by BHP. **Reworded 31 Dec 2026**: the old "next to the furnace… laid out" wasn't supported | Wikipedia, *Whyalla Steelworks* ("A shipyard was also constructed… World War II"); *Whyalla* (1941 first ship and furnace) |
+| b09 | HMAS Whyalla is 2 km from the sea | Row d05–d06 |
+| c01 | Before the 1960s the works made pig iron for BHP's other plants; steel was made elsewhere | Wikipedia, *Whyalla Steelworks* ("pig-iron for sale or use at other BHP plants"; fully integrated steelworks only in the 1960s) |
+| c07 | Coke ovens, rolling mill, blast furnace at the works; shipyard trades; families working for one company | Wikipedia, *Whyalla Steelworks*; row h04 (fathers and grandfathers at the furnace) |
+| c09 | One of the two big promises (the shipyard) broke | Row d02 |
+| d01 | Japanese competition behind the 1978 yard closure. **Reworded 31 Dec 2026**: the old "orders drying up… build them for less" wasn't supported | Wikipedia, *Whyalla* ("Fierce competition from Japanese ship builders resulted in the closing of the shipyards in 1978") |
+| d04 | Whyalla kept its first ship | Row d05–d06 |
+| e08 | 2016 rescue, then 2025 administration | Rows e01–e02, e06 |
+| f02 | Furnace stayed out for months (April → September 2026) | Rows h01–h03, h02 |
+| z01 | The 1958 agreement is under talks again; 1978, 2016, 2025 | Rows f09, d02, e01, e06 |
+| z02–z04 | Summary, comment request, next episode (no new claims) | — |
+
+## Pronunciation
+
+The voice gets the respelling, and the captions keep the real spelling. ⚠ = not checked against audio.
+
+| Name | Respelling sent to the voice | Source |
+|---|---|---|
+| Whyalla | (as written) | Wikipedia IPA |
+| Barngarla | Barn-garla | ⚠ written form only. Barngarla native title determination (2015) spelling; no audio checked |
+| Port Pirie | Port Peery | Wikipedia IPA /ˈpɪəri/ |
+| Middleback | Middle-back | English words |
+| Iron Knob, Hummock Hill | (as written) | English words |
+| KordaMentha | Korda Mentha | company name, two words |
+| Barclay-Harvey | Barclay Harvey | English surname |
+| Latimore | Lattimore | ⚠ no audio checked |
+| HMAS | H.M.A.S. | navy usage, letter by letter |
+| Gwalia (next episode, z04) | Gwaw-lia | Same as Ep 6 (GWAW-lee-uh): Outback Family History blog ("pronounced locally as Gworlia"); Gwalia Museum caption. ⚠ no audio; museum email not sent |

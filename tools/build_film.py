@@ -69,6 +69,7 @@ S = {
  'h05': ACT(items=[ST('1958', at=-.4, x=1560, y=300, s=110)]),
  'h06': cont(items=[ST('STILL LAW', at=.1, x=470, y=520, s=76, rot=-8, c='#a8321f'), ST('TERMS ON THE TABLE', at=-.5, x=1480, y=760, s=52, rot=4, seed=3)]),
  'h07': dict(type='ledger', rows=0, q=[-.12, -.2, -.28, -.36, -.44]),
+ 'h08': cont(),   # "This is Works Town." said over the ledger; no title clip (handoff, 31 Dec 2026)
  # ── 1 ──
  'a01': dict(type='map', view='gulf', mode='place'),
  'a02': P('s_prg737_1', 'Iron Knob · 1935'),
@@ -136,7 +137,7 @@ S = {
 # ── timeline ──
 scenes, subs, voice, cues = [], [], [], []
 def add(sc, t0): sc = dict(sc); sc['t0'] = round(t0, 3); scenes.append(sc); return sc
-def rel(v, vt, t0, d): return round(vt - t0 + (v if v >= 0 else -v * d), 3)
+def rel(v, vt, t0, d): return round(max(.05, vt - t0 + (v if v >= 0 else -v * d)), 3)
 def norm(w): return re.sub(r"[^a-z0-9]", '', w.lower())
 def caption_times(lid, caps, vt, d):
     """start of each caption line = the start of the word it begins with (whisper timings); fallback: share of characters"""
@@ -155,17 +156,19 @@ def caption_times(lid, caps, vt, d):
 t = 0.4; prev_ch = None; title_t = None
 for l in L:
     lid, ch = l['id'], l['chapter']; d = DUR[lid]
-    if ch != prev_ch and ch in CH:   # a silent chapter card with its own hold
-        t += PRE_CARD; kicker, title, yr, place, st = CH[ch]
-        add(dict(type='tag', kicker=kicker, title=title, year=yr, place=place, chap=ch, **st), t); cues.append(dict(k='card', t=round(t, 3)))
+    card_end = None
+    if ch != prev_ch and ch in CH:   # chapter card; the FIRST is 2.0 s with p1's first line starting 0.8 s in (handoff 31 Dec 2026), later ones still silent
+        kicker, title, yr, place, st = CH[ch]; first = not any(x['type'] == 'tag' for x in scenes)
+        if not first: t += PRE_CARD
+        add(dict(type='tag', kicker=kicker, title=title, year=yr, place=place, chap=ch, sp=.55 if first else 1, nofade=1 if first else 0, **st), t); cues.append(dict(k='card', t=round(t, 3)))
         if st.get('now'): cues.append(dict(k='verdict', t=round(t + .8, 3)))
-        t += CARD_HOLD
+        if first: card_end = t + 2.0; t += .8
+        else: t += CARD_HOLD
     prev_ch = ch
     if l.get('card'):   # a quote card, read aloud
         c = l['card']; add(dict(type='vcard', q=c['q'], who=c['who'], role=c['role'], src=c['src'], img=VCARD_IMG.get(lid), va=VQ_LEAD, vd=d, line=lid), t)
         cues.append(dict(k='paper', t=round(t, 3))); voice.append(dict(id=lid, t=round(t + VQ_LEAD, 3), d=d, q=1)); t += VQ_LEAD + d + VQ_TAIL; continue
     vt = t
-    if lid == 'h08': continue   # no title card (user, 30 Dec 2026): the cold open runs straight into chapter 1, the score flowing on
     sh = S.get(lid)
     if sh is None: raise SystemExit(f'no shot for {lid}')
     shots = sh if isinstance(sh, list) else [(0, sh)]
@@ -174,7 +177,9 @@ for l in L:
             last = scenes[-1]
             for it in one.get('items', []): it = dict(it); it['at'] = rel(it.get('at', .4), vt, last['t0'], d); last.setdefault('items', []).append(it)
             continue
-        sc = copy.deepcopy(one); sc['line'] = lid; st0 = max(0.0, vt - .25) if fi == 0 else vt + fr * d; sc['vd'] = d - (st0 - vt) if fi else d
+        sc = copy.deepcopy(one); sc['line'] = lid; st0 = max(0.0, vt - .25) if fi == 0 else vt + fr * d
+        if card_end: st0 = max(st0, card_end + (1.2 if fi else 0))
+        sc['vd'] = d - (st0 - vt) if fi else d
         if ch in CHIP: sc['chip'] = CHIP[ch]
         if scenes and scenes[-1]['type'] == 'tag': sc['chipIn'] = 1
         for key in ('nowAt',):

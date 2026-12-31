@@ -268,13 +268,13 @@ function ledger(t, X, Y, w, o) {
   x.restore();
 }
 function sTag(t, s) {   // chapter card, silent: the promise ledger
-  const l = t - s.t0; emberGround(t);
-  const k = eo(seg(l, 0, .7)); x.save(); x.translate(0, (1 - k) * 40); x.globalAlpha = k;
-  ledger(t, 1010, 110, 800, { rows: s.rows, done: s.done, now: s.now, tNow: s.t0 + .8, cur: s.cur, tCur: s.t0 + (s.now ? 1.6 : 1.0), hl: s.hl }); x.restore();
-  const t0 = s.t0 + .35; drop(s.kicker, 120, 330, t, t0, { s: 40, ls: 6, c: C.brass, id: 'tk' });
-  const tl = wrapLines(s.title, { s: 92, f: 'Adv' }, 800); tl.forEach((ln, i) => drop(ln, 116, 450 + i * 104, t, t0 + .35 + i * .15, { s: 92, c: C.cream, id: 'tt' + i }));
-  drop(s.year, 120, 450 + tl.length * 104 + 40, t, t0 + .8, { s: 60, ls: 4, c: C.brass, id: 'ty' });
-  txt(s.place, 122, 450 + tl.length * 104 + 100, { s: 24, f: 'Mono', w: 600, ls: 3, c: C.dim, a: seg(l, 1.4, 2.0), id: 'tp' });
+  const l = t - s.t0, sp = s.sp ?? 1; emberGround(t);
+  const k = eo(seg(l, 0, .7 * sp)); x.save(); x.translate(0, (1 - k) * 40); x.globalAlpha = k;
+  ledger(t, 1010, 110, 800, { rows: s.rows, done: s.done, now: s.now, tNow: s.t0 + .8, cur: s.cur, tCur: s.t0 + (s.now ? 1.6 : 1.0) * sp, hl: s.hl }); x.restore();
+  const t0 = s.t0 + .35 * sp; drop(s.kicker, 120, 330, t, t0, { s: 40, ls: 6, c: C.brass, id: 'tk' });
+  const tl = wrapLines(s.title, { s: 92, f: 'Adv' }, 800); tl.forEach((ln, i) => drop(ln, 116, 450 + i * 104, t, t0 + (.35 + i * .15) * sp, { s: 92, c: C.cream, id: 'tt' + i }));
+  drop(s.year, 120, 450 + tl.length * 104 + 40, t, t0 + .8 * sp, { s: 60, ls: 4, c: C.brass, id: 'ty' });
+  txt(s.place, 122, 450 + tl.length * 104 + 100, { s: 24, f: 'Mono', w: 600, ls: 3, c: C.dim, a: seg(l, 1.4 * sp, 2.0 * sp), id: 'tp' });
 }
 function chip(t, s) {   // top right for the whole chapter
   if (!s.chip) return; const [a, b] = s.chip, k = s.chipIn ? seg(t, s.t0 + .3, s.t0 + .9) : 1, w = measure(a, { s: 18, f: 'Adv', ls: 3 }) + 120;
@@ -472,7 +472,7 @@ function render(t) {
   const p = FILM.scenes[i - 1];
   if (p && s.xf && t < s.t0 + s.xf) { drawScene(p, t); const k = seg(t, s.t0, s.t0 + s.xf); x.save(); x.globalAlpha = k; drawScene(s, t); x.restore(); }
   else drawScene(s, t);
-  const nx = FILM.scenes[i + 1]; if (nx && nx.type === 'tag' && t > s.t1 - .7) { const k = eio(seg(t, s.t1 - .7, s.t1)); x.save(); x.globalAlpha = k * .95; x.fillStyle = C.bg; x.fillRect(0, 0, W, H); x.restore(); }
+  const nx = FILM.scenes[i + 1]; if (nx && nx.type === 'tag' && !nx.nofade && t > s.t1 - .7) { const k = eio(seg(t, s.t1 - .7, s.t1)); x.save(); x.globalAlpha = k * .95; x.fillStyle = C.bg; x.fillRect(0, 0, W, H); x.restore(); }
   subs(t);
 }
 window.render = render;
