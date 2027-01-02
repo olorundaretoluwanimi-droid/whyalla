@@ -157,18 +157,18 @@ t = 0.4; prev_ch = None; title_t = None
 for l in L:
     lid, ch = l['id'], l['chapter']; d = DUR[lid]
     card_end = None
-    if ch != prev_ch and ch in CH:   # chapter card; the FIRST is 2.0 s with p1's first line starting 0.8 s in (handoff 31 Dec 2026), later ones still silent
+    if ch != prev_ch and ch in CH:   # chapter card, narrated over (Hershey v4 pace, 1 Jan 2027): first 2.0 s, line at 0.8 s; later 3.0 s, line at 1.6 s
         kicker, title, yr, place, st = CH[ch]; first = not any(x['type'] == 'tag' for x in scenes)
-        if not first: t += PRE_CARD
-        add(dict(type='tag', kicker=kicker, title=title, year=yr, place=place, chap=ch, sp=.55 if first else 1, nofade=1 if first else 0, **st), t); cues.append(dict(k='card', t=round(t, 3)))
+        add(dict(type='tag', kicker=kicker, title=title, year=yr, place=place, chap=ch, sp=.55 if first else .8, nofade=1 if first else 0, **st), t); cues.append(dict(k='card', t=round(t, 3)))
         if st.get('now'): cues.append(dict(k='verdict', t=round(t + .8, 3)))
-        if first: card_end = t + 2.0; t += .8
-        else: t += CARD_HOLD
+        cl, lead = (2.0, .8) if first else (3.0, 1.6)
+        card_end = t + cl; t += lead
     prev_ch = ch
     if l.get('card'):   # a quote card, read aloud
         c = l['card']; add(dict(type='vcard', q=c['q'], who=c['who'], role=c['role'], src=c['src'], img=VCARD_IMG.get(lid), va=VQ_LEAD, vd=d, line=lid), t)
         cues.append(dict(k='paper', t=round(t, 3))); voice.append(dict(id=lid, t=round(t + VQ_LEAD, 3), d=d, q=1)); t += VQ_LEAD + d + VQ_TAIL; continue
     vt = t
+    if lid == 'h08': continue   # no "This is Works Town." at all (user, 1 Jan 2027: Hershey v4 opening): the cold open ends on its own hook line, then the 2-s chapter 1 card
     sh = S.get(lid)
     if sh is None: raise SystemExit(f'no shot for {lid}')
     shots = sh if isinstance(sh, list) else [(0, sh)]
