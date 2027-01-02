@@ -465,7 +465,8 @@ function sEnd(t, s) {
 }
 const SCN = { hero: sHero, print: sPrint, pair: sPair, wall: sWall, type: sType, card: sCard, vcard: sVCard, tag: sTag, map: sMap, ledger: sLedger, furnace: sFurnace, act: sAct, slip: sSlip, inland: sInland, tally: sTally, gauge: sGauge, title: sTitle, end: sEnd };
 
-function drawScene(s, t) { ERA = s.era || 'b'; ground(); (SCN[s.type] || ground)(t, s); if (!['tag', 'title', 'end', 'card', 'vcard'].includes(s.type)) chip(t, s); }
+const DRIFT = { map: 1, tin: 1, inland: 1 };   // drawn scenes that settle: a slow push-in so the frame never freezes (freezedetect, 2 Jan 2027)
+function drawScene(s, t) { ERA = s.era || 'b'; ground(); const dz = DRIFT[s.type] ? 1 + .035 * seg(t, s.t0, s.t1) : 1; if (dz !== 1) { x.save(); x.translate(W / 2, H / 2); x.scale(dz, dz); x.translate(-W / 2, -H / 2); } (SCN[s.type] || ground)(t, s); if (dz !== 1) x.restore(); if (!['tag', 'title', 'end', 'card', 'vcard'].includes(s.type)) chip(t, s); }
 function render(t) {
   NOW = t; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.filter = 'none'; ground();
   const i = FILM.scenes.findIndex(s => t >= s.t0 && t < s.t1), s = FILM.scenes[i] || FILM.scenes[FILM.scenes.length - 1]; if (!s) return;
